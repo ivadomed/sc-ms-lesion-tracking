@@ -1,6 +1,6 @@
 # Longitudinal tracking of multiple sclerosis lesions in the spinal cord: A validation study
 
-TODO: if accepted add icon here
+[![MELBA](https://img.shields.io/badge/MELBA-10.59275%2Fj.melba.2026--bg6b-1f6feb?logo=doi&logoColor=white)](https://doi.org/10.59275/j.melba.2026-bg6b)
 
 <img src="https://github.com/user-attachments/assets/cdb12ab9-aa16-42b9-b0f2-8fcfbf2e8062" width="900"/>
 
@@ -8,8 +8,24 @@ Official repository of the longitudinal lesion tracking of MS SC lesions.
 
 This repo contains the code for evaluating 5 strategies to track SC MS lesions across timepoints. More details can be found in the paper.
 
-```
-TODO: if accepted add the citation here
+```bibtex
+@article{Benveniste2026Melba,
+  title     = "Longitudinal tracking of multiple sclerosis lesions in the spinal
+               cord: A validation study",
+  author    = "Benveniste, Pierre-Louis and McGinnis, Julian and Kolind, Shannon
+               and Lynd, Larry D and Morrow, Sarah A and Oh, Jiwon and Prat,
+               Alexandre and Schabas, Alice and Smyth, Penelope and Tam, Roger
+               and Traboulsee, Anthony and Mühlau, Mark and Lombaert, Herve and
+               Cohen-Adad, Julien",
+  journal   = "J. Mach. Learn. Biomed. Imaging",
+  publisher = "Machine Learning for Biomedical Imaging",
+  volume    =  2026,
+  number    = "December 2026",
+  pages     = "972--988",
+  month     =  dec,
+  year      =  2026,
+  language  = "en"
+}
 ```
 
 ## Tracking strategies
