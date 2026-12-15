@@ -10,13 +10,14 @@ from scipy import ndimage
 import numpy as np
 
 
-def segment_sc(input_image, output_sc_seg):
+def segment_sc(input_image, output_sc_seg, use_gpu=True):
     """
     This function segments the spinal cord from the input image and saves the segmentation.
 
     Inputs:
         input_image : path to the input image
         output_sc_seg : path to save the spinal cord segmentation
+        use_gpu : whether SCT should use the GPU
     Outputs:
         None
     """
@@ -24,12 +25,12 @@ def segment_sc(input_image, output_sc_seg):
     logger.info(f"Segmenting spinal cord in {input_image} and saving to {output_sc_seg}")
 
     # Use SCT with GPU:
-    assert os.system(f"SCT_USE_GPU=1 sct_deepseg spinalcord -i {input_image} -o {output_sc_seg}") == 0, "Spinal cord segmentation failed"
+    assert os.system(f"{'SCT_USE_GPU=1 ' if use_gpu else ''}sct_deepseg spinalcord -i {input_image} -o {output_sc_seg}") == 0, "Spinal cord segmentation failed"
     
     return None
 
 
-def segment_lesions(input_image, input_sc_seg, qc_folder, output_lesion_seg, test_time_aug=False, soft_ms_lesion=False):
+def segment_lesions(input_image, input_sc_seg, qc_folder, output_lesion_seg, test_time_aug=False, soft_ms_lesion=False, use_gpu=True):
     """
     This function segments lesions from the input image and saves the segmentation.
 
@@ -38,6 +39,7 @@ def segment_lesions(input_image, input_sc_seg, qc_folder, output_lesion_seg, tes
         input_sc_seg : path to the spinal cord segmentation
         qc_folder : path to the quality control folder
         output_lesion_seg : path to save the lesion segmentation
+        use_gpu : whether SCT should use the GPU
 
     Outputs:
         None
@@ -46,7 +48,7 @@ def segment_lesions(input_image, input_sc_seg, qc_folder, output_lesion_seg, tes
     logger.info(f"Segmenting lesions in {input_image} and saving to {output_lesion_seg}")
 
     # Use SCT with GPU:
-    assert os.system(f"SCT_USE_GPU=1 sct_deepseg lesion_ms -i {input_image} {'-test-time-aug' if test_time_aug else ''} {'-soft-ms-lesion' if soft_ms_lesion else ''} -o {output_lesion_seg} -qc {qc_folder} -qc-plane Sagittal -qc-seg {input_sc_seg}") == 0, "Lesion segmentation failed"
+    assert os.system(f"{'SCT_USE_GPU=1 ' if use_gpu else ''}sct_deepseg lesion_ms -i {input_image} {'-test-time-aug' if test_time_aug else ''} {'-soft-ms-lesion' if soft_ms_lesion else ''} -o {output_lesion_seg} -qc {qc_folder} -qc-plane Sagittal -qc-seg {input_sc_seg}") == 0, "Lesion segmentation failed"
     
     return None
 
@@ -68,13 +70,14 @@ def get_centerline(input_sc_seg, output_centerline):
     return None
 
 
-def get_levels(input_image, output_levels):
+def get_levels(input_image, output_levels, use_gpu=True):
     """
     This function computes the vertebral levels from the input image.
 
     Inputs:
         input_image : path to the input image
         output_levels : path to save the vertebral levels
+        use_gpu : whether SCT should use the GPU
     """
     # Placeholder implementation
     logger.info(f"Computing vertebral levels from {input_image} and saving to {output_levels}")
@@ -85,7 +88,7 @@ def get_levels(input_image, output_levels):
     temp_output = os.path.join(temp_folder, 'output.nii.gz')
 
     # Use SCT with GPU:
-    assert os.system(f"SCT_USE_GPU=1 sct_deepseg totalspineseg -i {input_image} -step1-only 1 -o {temp_output} ") == 0, "Vertebral levels computation failed"
+    assert os.system(f"{'SCT_USE_GPU=1 ' if use_gpu else ''}sct_deepseg totalspineseg -i {input_image} -step1-only 1 -o {temp_output} ") == 0, "Vertebral levels computation failed"
 
     # Then we only copy the output levels files to the desired output folder
     level_output_file = os.path.join(temp_output.replace('.nii.gz', '_step1_levels.nii.gz'))
