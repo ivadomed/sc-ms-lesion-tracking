@@ -88,10 +88,10 @@ def get_levels(input_image, output_levels, use_gpu=True):
     temp_output = os.path.join(temp_folder, 'output.nii.gz')
 
     # Use SCT with GPU:
-    assert os.system(f"{'SCT_USE_GPU=1 ' if use_gpu else ''}sct_deepseg totalspineseg -i {input_image} -step1-only 1 -o {temp_output} ") == 0, "Vertebral levels computation failed"
+    assert os.system(f"{'SCT_USE_GPU=1 ' if use_gpu else ''}sct_deepseg spine -i {input_image} -o {temp_output} ") == 0, "Vertebral levels computation failed"
 
     # Then we only copy the output levels files to the desired output folder
-    level_output_file = os.path.join(temp_output.replace('.nii.gz', '_step1_levels.nii.gz'))
+    level_output_file = os.path.join(temp_output.replace('.nii.gz', '_totalspineseg_discs.nii.gz'))
     assert os.system(f'cp {level_output_file} {output_levels}') == 0, "Failed to copy vertebral levels file"
 
     # Clean up temporary folder
