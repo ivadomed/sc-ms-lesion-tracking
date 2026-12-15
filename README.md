@@ -59,6 +59,22 @@ conda activate venv_tracking
 pip install -r requirements.txt
 ```
 
+## Tracking lesions on your own data
+
+[track_lesions.py](./track_lesions.py) tracks lesions between a baseline and a follow-up scan of the same subject, using either strategy 5 (`-m iou`, default) or strategy 2 (`-m xgb`):
+
+```console
+python track_lesions.py -i1 baseline.nii.gz -i2 followup.nii.gz -o output_folder -m iou
+```
+
+For `-m xgb`, the trained model is downloaded from the [r20260610 release](https://github.com/ivadomed/sc-ms-lesion-tracking/releases/tag/r20260610) on first use.
+
+The output folder contains:
+- `lesion_mapping.json`: baseline lesion ID → matched follow-up lesion IDs
+- `baseline_lesion-tracked.nii.gz` and `followup_lesion-tracked.nii.gz`: lesion masks where matched lesions share the same ID
+- `lesion_summary.csv`: status (persistent, new, disappeared) and volume of each lesion at both timepoints
+- `qc/index.html`: SCT QC report
+
 ## Repository structure
 
 <details>
